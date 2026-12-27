@@ -150,7 +150,7 @@ export default function CombinedMap({ mode, hazard, bridges, hud }) {
               </fieldset>
               <fieldset className="mt-3">
                 <legend className="mb-1 text-xs font-bold uppercase tracking-wide">Details</legend>
-                {[["route", "TxPROS route strip"], ["bridges", "Bridges and clearances"]].map(([key, label]) => (
+                {[["route", "Planned route strip"], ["bridges", "Bridges and clearances"]].map(([key, label]) => (
                   <label key={key} className="flex min-h-10 cursor-pointer items-center gap-2 text-sm">
                     <input type="checkbox" checked={layers[key]} onChange={() => toggle(key)} className="size-4 accent-ink-950" /> {label}
                   </label>
@@ -169,7 +169,7 @@ export default function CombinedMap({ mode, hazard, bridges, hud }) {
       {layers.route && (
       <div className="rounded-lg border border-ink-600 bg-ink-950/95 px-4 pb-3 pt-2 shadow-xl">
         <div className="flex items-center justify-between gap-3 font-mono text-xs text-bone">
-          <span className="font-medium text-amber">TxPROS route</span>
+          <span className="font-medium text-amber">Planned route</span>
           <span className="truncate">{bypass ? "I-20 → Loop 338 bypass → I-20" : "I-20 East"} · {hud.state}</span>
         </div>
 

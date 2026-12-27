@@ -289,7 +289,7 @@ function Console() {
     let who;
     if (pool.length) who = pool[Math.floor(Math.random() * pool.length)].callsign;
     else if (ch === 3) who = "SHERIFF DISP";
-    else if (ch === 4) who = "TxDPS R6";
+    else if (ch === 4) who = "Corridor desk";
     else if (ch === 5) who = "OFFICE DISP";
     else who = null;
     if (!who) {
@@ -466,7 +466,7 @@ function Console() {
   const linkMsg = {
     connecting: "Connecting to the convoy channel…",
     live: "Connected. Voice is scrambled on your device before it is sent, and only unlocked convoy members can unscramble it.",
-    offline: "We couldn’t reach the convoy channel. You can still practise; nobody else will hear you.",
+    offline: "We couldn’t reach the convoy channel. You can still practice; nobody else will hear you.",
     denied: "Your radio access was removed. Ask your company admin for a new PIN.",
   }[linkState];
   const lcd = state === "tx" ? "TRANSMITTING" : state === "rx" ? `RECEIVING · ${rxFrom}` : "STANDBY";
@@ -501,7 +501,7 @@ function Console() {
             {mic === "off" && "Turn on your microphone so the convoy can hear you. Until then you are in practice mode."}
             {mic === "asking" && "Waiting for you to allow the microphone in your browser…"}
             {mic === "denied" && "The microphone is blocked for this site. Allow it in your browser’s site settings, then try again. Until then you are in practice mode."}
-            {mic === "none" && "This device has no usable microphone, so you can listen but only practise transmitting."}
+            {mic === "none" && "This device has no usable microphone, so you can listen but only practice transmitting."}
           </p>
           {(mic === "off" || mic === "denied") && <button type="button" onClick={enableMic} className={btnPrimary + " min-h-11 px-4 text-sm"}>Turn on microphone</button>}
         </div>
@@ -601,7 +601,7 @@ export default function RadioModule() {
   return (
     <section id="radio" aria-labelledby="radio-h" className="scroll-mt-28 border-t border-ink-700 bg-ink-950 py-14 md:py-20">
       <SectionHead n="03" id="radio-h" title="Convoy Escort & PTT Radio">
-        Key up and talk live with the pilots and drivers in your convoy. Voice is scrambled on your device before it is sent, and access is unlocked per driver with a one-time PIN from your company admin. When nobody else is on a channel, demo units answer so you can practise.
+        Key up and talk live with the pilots and drivers in your convoy. Voice is scrambled on your device before it is sent, and access is unlocked per driver with a one-time PIN from your company admin. When nobody else is on a channel, demo units answer so you can practice.
       </SectionHead>
       {acct.user && acct.plan.state === "trial" && <PlanNotice className="mb-4" />}
       {acct.radioReady ? <Console /> : acct.radioPaid && acct.plan.state === "expired" ? <PlanNotice expired /> : <Gate />}

@@ -127,7 +127,7 @@ export function computeFees(load, ev) {
   }
   if (ev.superheavy) lines.push({ label: "Superheavy review & bridge analysis", note: "GVW above 254,300 lb", amount: 750 });
   if (load.height > 17 || load.width > 16) lines.push({ label: "Route survey", note: "Height over 17′ or width over 16′", amount: 150 });
-  lines.push({ label: "TxDPS convoy notification", note: "Filed automatically", amount: 15 });
+  lines.push({ label: "Convoy notification (estimate)", note: "Not filed by Texas Haulmaster", amount: 15 });
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
   const service = Math.max(5, Math.round(subtotal * 0.025 * 100) / 100);
   return { lines, subtotal, service, total: subtotal + service };
@@ -170,6 +170,6 @@ export const RADIO_CHANNELS = [
   { id: 1, name: "CONVOY", blurb: "All convoy units" },
   { id: 2, name: "PILOT NET", blurb: "Lead & rear pilots" },
   { id: 3, name: "SHERIFF LIAISON", blurb: "County deputies" },
-  { id: 4, name: "TxDPS / BRIDGE DESK", blurb: "State dispatch" },
+  { id: 4, name: "BRIDGE DESK", blurb: "Sample dispatch" },
   { id: 5, name: "OFFICE DISPATCH", blurb: "Office ↔ convoy" },
 ];

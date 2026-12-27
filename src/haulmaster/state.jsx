@@ -10,16 +10,16 @@ export const useHaul = () => useContext(Ctx);
 const clock = () => new Date().toLocaleTimeString("en-GB", { hour12: false });
 
 const SEED_FEED = [
-  { id: "s3", time: "06:41:12", source: "TxDPS R6", level: "info", text: "I-20 EB MM 40–140 open. Wind advisory: gusts to 28 mph — high-profile loads use caution.", seed: true },
-  { id: "s2", time: "06:18:40", source: "TxDOT", level: "info", text: "Permian Basin oversize/overweight corridor reports normal traffic. No active closures on Loop 338.", seed: true },
-  { id: "s1", time: "05:55:03", source: "TxPROS", level: "ok", text: "Haulmaster link established. Corridor monitor armed for Pecos → Midland.", seed: true },
+  { id: "s3", time: "06:41:12", source: "Corridor desk", level: "info", text: "I-20 EB MM 40–140 open. Wind advisory: gusts to 28 mph — high-profile loads use caution.", seed: true },
+  { id: "s2", time: "06:18:40", source: "Traffic desk", level: "info", text: "Permian Basin oversize/overweight corridor reports normal traffic. No active closures on Loop 338.", seed: true },
+  { id: "s1", time: "05:55:03", source: "Haulmaster", level: "ok", text: "Haulmaster link established. Corridor monitor armed for Pecos → Midland.", seed: true },
 ];
 
 const ROUTINE = [
-  { source: "TxDPS R6", level: "info", text: "Midland DPS reports normal flow on I-20 between MM 126 and MM 140." },
-  { source: "TxDOT", level: "info", text: "Pavement temperature 94°F near Monahans — no restrictions on heavy haul." },
-  { source: "TxDPS R6", level: "info", text: "Odessa weigh station open. No oversize holds posted." },
-  { source: "TxPROS", level: "ok", text: "Permit database sync complete — 214 active permits on the Permian corridor." },
+  { source: "Corridor desk", level: "info", text: "Sample: normal flow on I-20 between MM 126 and MM 140." },
+  { source: "Traffic desk", level: "info", text: "Pavement temperature 94°F near Monahans — no restrictions on heavy haul." },
+  { source: "Corridor desk", level: "info", text: "Odessa weigh station open. No oversize holds posted." },
+  { source: "Haulmaster", level: "ok", text: "Sample corridor data refreshed for the Permian Basin." },
 ];
 
 export function HaulProvider({ children }) {
@@ -73,25 +73,25 @@ export function HaulProvider({ children }) {
 
   const simulateHazard = useCallback(() => {
     setHazard(true);
-    addFeed("TxDOT", "alert", "LOW CLEARANCE: Grandview Ave / UPRR overpass (I-20 MM 113, Odessa) now posted 14′ 10″ — debris strike damage to the girder.");
-    addLog("TxDPS R6", "sys", 4, "Hazard bulletin: low clearance at MM 113. Oversize loads over 14′ 10″ hold east of Monahans.");
+    addFeed("Traffic desk", "alert", "LOW CLEARANCE: Grandview Ave / UPRR overpass (I-20 MM 113, Odessa) now posted 14′ 10″ — debris strike damage to the girder.");
+    addLog("Corridor desk", "sys", 4, "Hazard bulletin: low clearance at MM 113. Oversize loads over 14′ 10″ hold east of Monahans.");
   }, [addFeed, addLog]);
 
   const applyReroute = useCallback(() => {
     setMode("loop338");
     setRerouteCount((c) => c + 1);
-    const ref = `DPS-RT-${Math.floor(10000 + Math.random() * 89999)}`;
-    addFeed("TxPROS", "info", "Reroute transmitted to TxDPS: I-20 MM 98 → Loop 338 bypass → I-20 MM 125 (+8 mi).");
+    const ref = `RT-${Math.floor(10000 + Math.random() * 89999)}`;
+    addFeed("Haulmaster", "info", "Reroute calculated: I-20 MM 98 → Loop 338 bypass → I-20 MM 125 (+8 mi).");
     setTimeout(() => {
-      addFeed("TxDPS R6", "ok", `Route update ACKNOWLEDGED (ref ${ref}). Loop 338 cleared for the convoy; Odessa units notified.`);
+      addFeed("Corridor desk", "ok", `Route update logged (ref ${ref}). Loop 338 bypass selected for the convoy.`);
     }, 1400);
-    addLog("TxDPS R6", "sys", 4, "Route update received: convoy diverting to Loop 338 bypass. Odessa units standing by.");
+    addLog("Corridor desk", "sys", 4, "Route update received: convoy diverting to Loop 338 bypass. Odessa units standing by.");
   }, [addFeed, addLog]);
 
   const resetCorridor = useCallback(() => {
     setHazard(false);
     setMode("i20");
-    addFeed("TxPROS", "info", "Corridor reset: primary I-20 route restored, hazard cleared.");
+    addFeed("Haulmaster", "info", "Corridor reset: primary I-20 route restored, hazard cleared.");
   }, [addFeed]);
 
   const bridges = useMemo(() => BRIDGES.map((b) => bridgeStatus(b, safeLoad, hazard, mode)), [safeLoad, hazard, mode]);
@@ -109,7 +109,7 @@ export function HaulProvider({ children }) {
       route: routeName, miles,
     };
     setPermit(p);
-    addFeed("TxPROS", "ok", `Permit ${num} issued for ${operator.company || operator.name || "owner-operator"} — ${ev.permitClass}.`);
+    addFeed("Haulmaster", "ok", `Permit ${num} issued for ${operator.company || operator.name || "owner-operator"} — ${ev.permitClass}.`);
     return p;
   }, [load, ev, fees, operator, routeName, miles, addFeed]);
 

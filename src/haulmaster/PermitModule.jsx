@@ -57,7 +57,7 @@ export function Receipt({ p }) {
     <article id="permit-receipt" className="rounded-lg bg-paper p-5 text-paper-ink shadow-xl sm:p-8" aria-label="Permit receipt">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b-4 border-double border-paper-ink pb-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest">Texas Haulmaster × TxPROS</p>
+          <p className="font-mono text-xs uppercase tracking-widest">Texas Haulmaster</p>
           <h3 className="font-display text-4xl font-black uppercase leading-none sm:text-5xl">Oversize / Overweight<br />Permit Receipt</h3>
           <p className="mt-2 font-mono text-sm">Class: <strong>{p.ev.permitClass}</strong></p>
         </div>
@@ -87,7 +87,7 @@ export function Receipt({ p }) {
           <section className="sm:col-span-2">
             <h4 className="font-mono text-xs font-bold uppercase tracking-widest">Approved route</h4>
             <p className="mt-1">{p.route}</p>
-            <p className="font-mono text-sm">{p.miles} route miles · TxDPS notified</p>
+            <p className="font-mono text-sm">{p.miles} route miles</p>
           </section>
         </div>
         <div className="grid justify-items-center gap-1 self-start">
@@ -104,7 +104,7 @@ export function Receipt({ p }) {
           {p.fees.lines.map((l) => (
             <tr key={l.label} className="border-b border-paper-ink/30"><td className="py-1.5">{l.label}</td><td className="py-1.5 text-right font-mono">{fmtMoney(l.amount)}</td></tr>
           ))}
-          <tr className="border-b border-paper-ink/30"><td className="py-1.5">TxPROS service fee (2.5%)</td><td className="py-1.5 text-right font-mono">{fmtMoney(p.fees.service)}</td></tr>
+          <tr className="border-b border-paper-ink/30"><td className="py-1.5">Haulmaster service fee (2.5%, estimate)</td><td className="py-1.5 text-right font-mono">{fmtMoney(p.fees.service)}</td></tr>
         </tbody>
         <tfoot>
           <tr><th scope="row" className="pt-2 text-base">Total paid</th><td className="pt-2 text-right font-mono text-xl font-bold">{fmtMoney(p.fees.total)}</td></tr>
@@ -112,7 +112,7 @@ export function Receipt({ p }) {
       </table>
       <p className="mt-2 font-mono text-xs">Payment: {p.payMethod}</p>
       <footer className="mt-5 border-t border-paper-ink/40 pt-3 text-xs">
-        Demonstration receipt from Texas Haulmaster × TxPROS. No payment is taken and this is not a legally valid TxDMV permit — confirm limits and fees with TxDMV before moving a real load.
+        Demonstration receipt from Texas Haulmaster. No payment is taken and this is not a legally valid TxDMV permit — confirm limits and fees with TxDMV before moving a real load.
       </footer>
     </article>
   );
@@ -233,14 +233,14 @@ export default function PermitModule() {
 
   return (
     <section id="permit" aria-labelledby="permit-h" className="scroll-mt-28 border-t border-ink-700 bg-ink-950 py-14 md:py-20">
-      <SectionHead n="02" id="permit-h" title="TxPROS Permit Wizard & Checkout">
+      <SectionHead n="02" id="permit-h" title="Permit Estimator">
         Enter the load and every Texas legal limit is checked as you type. Fees, escorts and the permit class update the instant a number changes.
       </SectionHead>
 
       <div className={`${panel} mb-6 flex flex-col gap-4 border-amber/60 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5`}>
         <div className="min-w-0">
           <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-bone">Ready to buy the real permit?</h3>
-          <p className="mt-1 text-mist">Work out your class, fees and escorts here, then continue on TxPROS, the state's official permit system, to purchase it.</p>
+          <p className="mt-1 text-mist">Work out your class, fees and escorts here, then buy your permit on TxPROS, the official TxDMV permit system. Permits are issued only by TxDMV through TxPROS. The fees shown here are estimates; you’ll pay the actual permit fees directly to the state.</p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-3">
           <CopySummary h={h} />
@@ -303,7 +303,7 @@ export default function PermitModule() {
           {step === 1 && (
             <div>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-mist">Credentials appear on the permit and are shared with TxDPS for the convoy notice.</p>
+                <p className="text-mist">Credentials appear on your permit pack.</p>
                 <span className="flex flex-wrap gap-2">
                   {!acct.user && <button type="button" onClick={() => acct.openDialog("signup")} className={btnGhost + " min-h-11 text-sm"}>Sign in to save my details</button>}
                   <button type="button" onClick={fillSample} className={btnGhost + " min-h-11 text-sm"}>Fill sample operator</button>
@@ -388,7 +388,7 @@ export default function PermitModule() {
                     <td className="py-2 text-right font-mono">{fmtMoney(l.amount)}</td>
                   </tr>
                 ))}
-                <tr className="border-t border-ink-700"><th scope="row" className="py-2 text-left font-medium">TxPROS service fee<span className="block text-xs font-normal text-mist">2.5%, min $5</span></th><td className="py-2 text-right font-mono">{fmtMoney(fees.service)}</td></tr>
+                <tr className="border-t border-ink-700"><th scope="row" className="py-2 text-left font-medium">Haulmaster service fee (estimate)<span className="block text-xs font-normal text-mist">2.5%, min $5</span></th><td className="py-2 text-right font-mono">{fmtMoney(fees.service)}</td></tr>
               </tbody>
               <tfoot><tr className="border-t-2 border-amber"><th scope="row" className="pt-3 text-left font-display text-xl uppercase">Total</th><td className="pt-3 text-right font-mono text-xl font-bold text-amber">{fmtMoney(fees.total)}</td></tr></tfoot>
             </table>

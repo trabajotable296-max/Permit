@@ -34,13 +34,13 @@ export default function QuoteModule() {
 
   const rows = [
     ["Linehaul", `${h.miles} mi × ${fmtMoney(q.rate)}/mi`, q.linehaul],
-    ["TxPROS permit fees", h.ev.needsPermit ? h.ev.permitClass : "No permit needed", q.permits],
+    ["Estimated state permit fees", h.ev.needsPermit ? h.ev.permitClass : "No permit needed", q.permits],
     ["Texas pilot escorts", q.pilots ? `${q.pilots} × ${fmtMoney0(q.escortEach)} (${fmtMoney(ESCORT_RATE)}/mi, ${fmtMoney0(ESCORT_DAY_MIN)} day min)` : "None required", q.escorts],
     ["Sheriff escorts", h.deputies.length ? h.deputies.map((d) => d.unit).join(", ") : "None requested", q.deputies],
   ];
   const quoteNo = "Q-" + (h.permit ? h.permit.number.slice(-6) : "DRAFT");
   const text = [
-    `TEXAS HAULMASTER × TxPROS — LOAD QUOTE ${quoteNo}`,
+    `TEXAS HAULMASTER — LOAD QUOTE ${quoteNo}`,
     `Customer: ${customer || "—"}`,
     `Load: ${h.summary}`,
     `Route: ${h.routeName} (${h.miles} mi)`,
@@ -98,7 +98,7 @@ export default function QuoteModule() {
           <article id="quote-sheet" className="rounded-lg bg-paper p-5 text-paper-ink shadow-xl sm:p-8" aria-label="Quote">
             <header className="flex flex-wrap items-start justify-between gap-3 border-b-4 border-double border-paper-ink pb-3">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest">Texas Haulmaster × TxPROS</p>
+                <p className="font-mono text-xs uppercase tracking-widest">Texas Haulmaster</p>
                 <h3 className="font-display text-4xl font-black uppercase leading-none">Heavy haul quote</h3>
               </div>
               <p className="text-right font-mono text-sm">{quoteNo}<br />{new Date().toLocaleDateString("en-US", { dateStyle: "medium" })}</p>

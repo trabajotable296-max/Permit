@@ -66,6 +66,7 @@ function Shell() {
     <div className="min-h-screen bg-ink-950 font-sans text-bone">
       <a href="#route" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-amber focus:px-4 focus:py-3 focus:font-bold focus:text-ink-950">Skip to the command console</a>
 
+      <IndependenceBanner />
       <Notice />
       <header className="sticky top-0 z-30 border-b border-ink-700 bg-ink-950/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6 lg:flex-nowrap">
@@ -73,7 +74,7 @@ function Shell() {
             <img src="logo-mark.png" alt="" width="40" height="40" className="size-10 rounded-lg" />
             <span className="leading-none">
               <span className="block font-display text-2xl font-black uppercase tracking-wider">Texas Haulmaster</span>
-              <span className="hidden font-mono text-xs text-mist sm:block">TxPROS Oversize &amp; Overweight Command</span>
+              <span className="hidden font-mono text-xs text-mist sm:block">Oversize &amp; Overweight Planning for Texas</span>
             </span>
           </a>
           <div className="order-2 lg:order-3"><AccountButton /></div>
@@ -107,8 +108,8 @@ function Shell() {
           <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px lg:grid-cols-4">
             <Tile k="Load" v={h.ev.permitClass.replace("Legal load — no permit needed", "Legal load")} sub={h.summary} tone={h.ev.superheavy ? "text-amber" : ""} />
             <Tile k="Route" v={rerouted ? "Loop 338 bypass" : "I-20 East"} sub={`${h.miles} mi · ${h.hazard && !rerouted ? "hazard on route" : "clear"}`} tone={h.hazard && !rerouted ? "text-alert" : rerouted ? "text-ok" : ""} />
-            <Tile k="Permit" v={h.permit ? "Issued" : "Not issued"} sub={h.permit ? h.permit.number : `Fees ${h.fees.total ? "$" + h.fees.total.toFixed(2) : "—"}`} tone={h.permit ? "text-ok" : ""} />
-            <Tile k="Convoy" v={`${h.roster.length} units`} sub={`${h.ev.escorts.count} pilot${h.ev.escorts.count === 1 ? "" : "s"} · ${h.deputies.length} deputy${h.deputies.length === 1 ? "" : "ies"}`} />
+            <Tile k="Permit" v={h.permit ? "Issued" : "Not issued"} sub={h.permit ? h.permit.number : `Fees ${h.fees.total ? "$" + h.fees.total.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}`} tone={h.permit ? "text-ok" : ""} />
+            <Tile k="Convoy" v={`${h.roster.length} units`} sub={`${h.ev.escorts.count} pilot${h.ev.escorts.count === 1 ? "" : "s"} · ${h.deputies.length} ${h.deputies.length === 1 ? "deputy" : "deputies"}`} />
           </dl>
         </div>
 
@@ -129,10 +130,23 @@ function Shell() {
 
       <footer className="border-t border-ink-700 bg-ink-900">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-sm text-mist sm:px-6 md:flex-row md:justify-between">
-          <p><strong className="font-display text-xl uppercase text-bone">Texas Haulmaster</strong> × TxPROS Oversize &amp; Overweight Command</p>
-          <p className="max-w-xl">Demonstration console. Limits, fees, bridge data and sheriff advisories are illustrative — always confirm with TxDMV, TxDOT and TxDPS before moving a real load.</p>
+          <p><strong className="font-display text-xl uppercase text-bone">Texas Haulmaster</strong> · Oversize &amp; Overweight Planning for Texas</p>
+          <p className="max-w-xl">Texas Haulmaster is an independent, privately operated service. It is not affiliated with, endorsed by, or connected to the Texas Department of Motor Vehicles (TxDMV), the Texas Department of Transportation (TxDOT), the Texas Department of Public Safety (TxDPS), or any county sheriff’s office. TxPROS is the official permit system of TxDMV. Texas Haulmaster does not issue permits, and nothing here is filed with or sent to any government agency. Limits, fees, bridge data, advisories and escort details shown are estimates or sample data. Always confirm with TxDMV, TxDOT and TxDPS before moving a load.</p>
         </div>
       </footer>
+    </div>
+  );
+}
+
+
+function IndependenceBanner() {
+  const [hidden, setHidden] = useState(() => { try { return localStorage.getItem("th-indep") === "1"; } catch { return false; } });
+  if (hidden) return null;
+  const close = () => { try { localStorage.setItem("th-indep", "1"); } catch {} setHidden(true); };
+  return (
+    <div role="note" className="relative border-b border-ink-700 bg-ink-900 px-10 py-2 text-center text-sm text-bone">
+      Texas Haulmaster is an independent planning tool. It is not affiliated with, endorsed by, or operated by TxDMV, TxDOT, TxDPS or any county sheriff’s office.
+      <button type="button" onClick={close} aria-label="Dismiss notice" className="absolute right-2 top-1/2 -translate-y-1/2 px-2 text-xl leading-none text-mist hover:text-bone">×</button>
     </div>
   );
 }
