@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@config "../tailwind.config.cjs";
+
+@theme {
+  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink-950: #0c0d0b;
+  --color-ink-900: #131512;
+  --color-ink-800: #1c1f1a;
+  --color-ink-700: #2b2f28;
+  --color-ink-600: #444a40;
+  --color-bone: #f1eee3;
+  --color-mist: #c3bfb0;
+  --color-amber: #ffb81c;
+  --color-amber-hi: #ffd15c;
+  --color-alert: #ff7b6b;
+  --color-ok: #6ee7a0;
+  --color-sky: #7dd3fc;
+  --color-paper: #f6f1e1;
+  --color-paper-ink: #17160f;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: #0c0d0b;
+  color: #f1eee3;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60rem 28rem at 85% 110%, rgba(255, 140, 40, 0.28), transparent 60%),
+    radial-gradient(40rem 20rem at 0% 0%, rgba(255, 184, 28, 0.08), transparent 60%),
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 46px);
+}
+
+.hazard-bar {
+  background: repeating-linear-gradient(-45deg, #ffb81c 0 18px, #0c0d0b 18px 36px);
+}
+
+.feed-new { animation: feedIn 1.8s ease-out; }
+@keyframes feedIn {
+  0% { background-color: rgba(255, 184, 28, 0.45); transform: translateY(-6px); opacity: 0; }
+  15% { opacity: 1; transform: none; }
+  100% { background-color: var(--color-ink-800); }
+}
+
+.ptt { transition: box-shadow 0.15s, background-color 0.15s, transform 0.1s; }
+.ptt:active { transform: scale(0.97); }
+
+summary::-webkit-details-marker { display: none; }
+
+#permit-receipt, #quote-sheet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+@media print {
+  html { background: #fff !important; }
+  body[data-print] { background: #fff !important; }
+  body[data-print] #root { visibility: hidden; height: 0; overflow: hidden; }
+  body[data-print="permit"] #permit-receipt,
+  body[data-print="permit"] #permit-receipt *,
+  body[data-print="quote"] #quote-sheet,
+  body[data-print="quote"] #quote-sheet * { visibility: visible; }
+  body[data-print="permit"] #permit-receipt,
+  body[data-print="quote"] #quote-sheet {
+    position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; border-radius: 0 !important;
+  }
+}
