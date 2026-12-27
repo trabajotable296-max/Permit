@@ -239,7 +239,7 @@ export function PermitPack() {
       <h3 id="pack-h" className="flex items-center gap-2 font-display text-2xl font-bold uppercase tracking-wide text-bone">
         <FileCheck width="26" height="26" aria-hidden="true" className="text-amber" /> After you buy: your permit pack
       </h3>
-      <p className="mt-1 max-w-3xl text-mist">Bought your permit on TxPROS? Come back here, enter the confirmation number and dates, and get one private link and QR code to show TxDPS or any other officer. It carries your load, escorts, operator details and route.</p>
+      <p className="mt-1 max-w-3xl text-mist">Bought your permit on TxPROS? Come back here, enter the confirmation number and dates, and get one private link and QR code to show any officer at a roadside stop or inspection. It carries your load, escorts, operator details and route.</p>
 
       {!signedIn ? (
         <div className="mt-4 flex flex-wrap items-center gap-3">
