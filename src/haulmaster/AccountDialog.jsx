@@ -79,7 +79,7 @@ function AuthForm() {
         help={signup ? "At least 8 characters." : undefined} />
       {errors.form && <p role="alert" className="rounded-md border border-alert/70 bg-alert/15 p-3 text-sm font-semibold text-bone">{errors.form}</p>}
       <button type="submit" disabled={busy} className={btnPrimary}>{busy ? "One moment…" : signup ? "Create my account" : "Sign in"}</button>
-      {signup && <p className="text-sm text-mist">Your current load, operator details and radio settings are saved to your new account straight away.</p>}
+      {signup && <p className="text-sm text-mist">Your current load, operator details and radio settings are saved to your new account right away.</p>}
     </form>
   );
 }

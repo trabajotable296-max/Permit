@@ -99,11 +99,11 @@ export default function RouteModule() {
       if (loopBlocked.length) {
         const w = loopBlocked[0];
         setCalc({ running: false, msg: "", done: { ok: false, text: `No safe bypass: ${w.name} only clears ${fmtFtIn(w.clearance)}. Hold the convoy and request a route survey.` } });
-        h.addFeed("TxPROS", "warn", `Reroute not available — ${w.name} cannot clear this load. Convoy holding for route survey.`);
+        h.addFeed("Haulmaster", "warn", `Reroute not available — ${w.name} cannot clear this load. Convoy holding for route survey.`);
         return;
       }
       h.applyReroute();
-      setCalc({ running: false, msg: "", done: { ok: true, text: "Loop 338 bypass selected — adds 8 miles, 0 conflicts. TxDPS has been updated and the convoy is moving onto the bypass." } });
+      setCalc({ running: false, msg: "", done: { ok: true, text: "Loop 338 bypass selected — adds 8 miles, 0 conflicts. The convoy is moving onto the bypass." } });
     }, 650 * 3 + 250));
   };
 
@@ -121,7 +121,7 @@ export default function RouteModule() {
   return (
     <section id="route" aria-labelledby="route-h" className="scroll-mt-28 bg-ink-950 py-14 md:py-20">
       <SectionHead n="01" id="route-h" title="Route Map & Bridge Clearance Optimizer">
-        Pecos → Midland along the I-20 Permian Basin corridor. Live Waze traffic and the TxPROS route sit on one map, or switch to the 3D simulation to orbit the scene and let the optimizer steer around trouble.
+        Pecos → Midland along the I-20 Permian Basin corridor. Live Waze traffic and the planned route sit on one map, or switch to the 3D simulation to orbit the scene and let the optimizer steer around trouble.
       </SectionHead>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -173,7 +173,7 @@ export default function RouteModule() {
               <Siren width="18" height="18" aria-hidden="true" /> Simulate Low Clearance Hazard
             </button>
             <button type="button" onClick={reroute} disabled={calc.running || reroutedOk} className={btnPrimary}>
-              <RouteIcon width="18" height="18" aria-hidden="true" /> {calc.running ? "Calculating…" : reroutedOk ? "Rerouted via Loop 338" : "Calculate Safe Reroute & Update TxDPS"}
+              <RouteIcon width="18" height="18" aria-hidden="true" /> {calc.running ? "Calculating…" : reroutedOk ? "Rerouted via Loop 338" : "Calculate Safe Reroute"}
             </button>
             {(h.hazard || reroutedOk) && (
               <button type="button" onClick={reset} className={btnGhost}><Rotate width="18" height="18" aria-hidden="true" /> Reset corridor</button>
@@ -187,8 +187,8 @@ export default function RouteModule() {
 
         <aside className={`${panel} flex max-h-[44rem] min-w-0 flex-col`} aria-labelledby="feed-h">
           <div className="flex items-center justify-between gap-2 border-b border-ink-700 px-4 py-3">
-            <h3 id="feed-h" className="flex items-center gap-2 font-display text-2xl font-bold uppercase tracking-wide"><Radio width="20" height="20" aria-hidden="true" className="text-amber" /> TxDPS live feed</h3>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ok"><span className="size-2 animate-pulse rounded-full bg-ok" aria-hidden="true" /> LINKED</span>
+            <h3 id="feed-h" className="flex items-center gap-2 font-display text-2xl font-bold uppercase tracking-wide"><Radio width="20" height="20" aria-hidden="true" className="text-amber" /> Corridor updates</h3>
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ok"><span className="size-2 animate-pulse rounded-full bg-ok" aria-hidden="true" /> SAMPLE</span>
           </div>
           <ol className="flex-1 space-y-2 overflow-y-auto p-3" aria-live="polite">
             {h.feed.map((f) => (
@@ -205,7 +205,7 @@ export default function RouteModule() {
       </div>
 
       <div className="mt-6"><BridgeTable bridges={h.bridges} load={h.safeLoad} /></div>
-      <KeyDialog open={dlg} onOpenChange={setDlg} onConnect={(k) => { setGKey(k); setView("google"); h.addFeed("TxPROS", "ok", "Google Maps 3D key connected. Real terrain view available."); }} />
+      <KeyDialog open={dlg} onOpenChange={setDlg} onConnect={(k) => { setGKey(k); setView("google"); h.addFeed("Haulmaster", "ok", "Google Maps 3D key connected. Real terrain view available."); }} />
     </section>
   );
 }

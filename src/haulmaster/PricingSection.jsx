@@ -124,7 +124,7 @@ export function PlansAdmin() {
         <h3 id="plans-admin-h" className="font-display text-2xl font-bold uppercase tracking-wide">Company admin · Members &amp; plans</h3>
         <button type="button" onClick={exportMembers} disabled={rows.length === 0} className={btnGhost + " min-h-11 px-3 text-sm"}>Download members as spreadsheet</button>
       </div>
-      <p className="mt-1 max-w-2xl text-sm text-mist">When a driver pays, add their time here. Drivers can press “I’ve paid” after checkout, and they move to the top with an Activate button. Their radio switches on straight away. Each driver gets {TRIAL_DAYS} free days from sign-up, once per phone number. If a driver is refused a trial because a teammate signed up from the same network, add their time here.</p>
+      <p className="mt-1 max-w-2xl text-sm text-mist">When a driver pays, add their time here. Drivers can press “I’ve paid” after checkout, and they move to the top with an Activate button. Their radio turns on right away. Each driver gets {TRIAL_DAYS} free days from sign-up, once per phone number. If a driver is refused a trial because a teammate signed up from the same network, add their time here.</p>
       {waiting > 0 && <p role="status" className="mt-3 rounded-md border border-amber/60 bg-ink-900 px-3 py-2 font-semibold text-amber">{waiting} {waiting === 1 ? "driver says" : "drivers say"} they have paid — check Stripe, then press Activate.</p>}
       <p role="status" className="mt-2 min-h-6 font-mono text-sm text-ok">{msg}</p>
       {err && <p role="alert" className="text-sm font-semibold text-alert">{err}</p>}
@@ -192,8 +192,8 @@ export default function PricingSection() {
       </div>
       <p className="mt-4 max-w-3xl text-sm text-mist">
         {a.user && !anyLink
-          ? "Online payment opens soon. In the meantime, ask your company admin to add your plan — it switches on straight away."
-          : "Prices are in US dollars. After you pay, your company admin adds your time and your radio switches on straight away."}
+          ? "Online payment opens soon. In the meantime, ask your company admin to add your plan — it turns on right away."
+          : "Prices are in US dollars. After you pay, your company admin activates your plan and your radio turns on right away."}
       </p>
       {a.isAdmin && <p className="mt-8 text-sm text-mist">Company admin: manage members, payments and plans in the <a href="#admin" className="font-semibold text-bone underline underline-offset-4 hover:text-amber">admin dashboard</a>.</p>}
     </section>

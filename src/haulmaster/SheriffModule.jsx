@@ -68,7 +68,7 @@ export default function SheriffModule() {
         </label>
       </form>
 
-      <p role="status" className="mt-4 font-mono text-sm text-mist">{shown.length} of {list.length} offices shown · {h.deputies.length} deputy{h.deputies.length === 1 ? "" : "ies"} on your roster</p>
+      <p role="status" className="mt-4 font-mono text-sm text-mist">{shown.length} of {list.length} offices shown · {h.deputies.length} {h.deputies.length === 1 ? "deputy" : "deputies"} on your roster</p>
 
       {shown.length === 0 ? (
         <div className={`${panel} mt-4 p-8 text-center`}>
@@ -102,14 +102,14 @@ export default function SheriffModule() {
                     <button type="button" className={btnGhost + " min-h-11 text-sm"} onClick={() => h.releaseSheriff(c)}>Release deputy</button>
                   </div>
                 ) : (
-                  <button type="button" className={btnPrimary + " mt-3"} onClick={() => h.requestSheriff(c)}>Request Sheriff Escort</button>
+                  <button type="button" className={btnPrimary + " mt-3"} onClick={() => h.requestSheriff(c)}>Request Escort (Sample)</button>
                 )}
               </li>
             );
           })}
         </ul>
       )}
-      <p className="mt-4 text-sm text-mist">Advisories, deputies and ETAs are demonstration data. Dispatch is simulated and does not contact any sheriff’s office.</p>
+      <p className="mt-4 text-sm text-mist">Sample data. Deputies, units and ETAs are examples only. Requesting an escort here does not contact any sheriff’s office. Call the county directly to arrange a real escort.</p>
     </section>
   );
 }
